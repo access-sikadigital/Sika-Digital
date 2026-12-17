@@ -1,9 +1,9 @@
 import { metadataFor } from "@/lib/metadata";
-import { AboutContent } from "./AboutContent";
+import { CopyPage } from "@/components/sections/CopyPage";
 
-/** Server wrapper. See the note in web-design/page.tsx for why this is split. */
+/* Copy: V2 trades copy for /about/ (config/copy-v2). */
 export const metadata = metadataFor("about");
 
 export default function AboutPage() {
-  return <AboutContent />;
+  return <CopyPage route="/about/" />;
 }

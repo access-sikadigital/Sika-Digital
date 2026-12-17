@@ -19,6 +19,9 @@ export type CopySection = {
   after: string[];
   /** Set on the closing section only. */
   cta?: string;
+  /** Closing section only: how the blue band's headline breaks
+      (line 1, line 2, accented end). Defaults to an even split of h2. */
+  ctaLines?: [string, string, string];
 };
 export type CopyPageData = {
   name: string;

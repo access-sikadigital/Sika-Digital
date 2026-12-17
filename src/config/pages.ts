@@ -127,10 +127,10 @@ export const pages: PageSpec[] = [
     template: "about",
     tier: 1,
     primaryKeyword: "sika digital",
-    title: "About Sika Digital | Melbourne Growth Agency",
+    title: "About Sika Digital | Melbourne Marketing Agency for Trades",
     description:
-      "Founded by a licensed electrician turned marketer. Meet the in-house team behind Sika Digital's SEO, Google Ads and web work.",
-    h1: "Built by people who have run a trade business.",
+      "A Melbourne digital marketing agency for Australian trades, founded by a former licensed electrician. Websites, search and social campaigns built around the jobs you want.",
+    h1: "Would you drive across Melbourne to fix a leaking tap?",
   },
   {
     key: "results",
@@ -201,10 +201,10 @@ export const pages: PageSpec[] = [
     primaryKeyword: "digital marketing services",
     volume: 5400,
     kd: 63,
-    title: "Digital Marketing Services | Sika Digital",
+    title: "Digital Marketing Services for Tradies | Sika Digital",
     description:
-      "SEO, Google Ads, Meta ads, web design, lead generation and AI automation, built for Australian service and trade businesses.",
-    h1: "Choose the help your business needs next.",
+      "SEO, Google Ads, Meta Ads, web design and automation for Australian plumbers, HVAC contractors, roofers and demolition crews.",
+    h1: "Digital marketing services for tradies",
   },
 
   /* ── SEO cluster ──────────────────────────────────────────────────────── */
@@ -221,8 +221,8 @@ export const pages: PageSpec[] = [
     kd: 35,
     title: "SEO Agency Melbourne | Sika Digital",
     description:
-      "SEO that brings qualified enquiries, not vanity rankings. Technical, on-page, local and content SEO for Australian service businesses.",
-    h1: "SEO that helps customers find you on Google and ChatGPT.",
+      "Local SEO for Australian trade businesses. Get found on Google Search and Maps when someone nearby needs your services.",
+    h1: "SEO for tradies who want more local work",
   },
   {
     key: "local-seo",
@@ -304,8 +304,8 @@ export const pages: PageSpec[] = [
     kd: 27,
     title: "Google Ads Agency Melbourne | Sika Digital",
     description:
-      "Google Ads management that optimises for qualified leads, not cheap clicks. Transparent reporting, no lock-in contracts.",
-    h1: "Google Ads that put your offer in front of the right people.",
+      "Google Ads management for Australian tradies. Budgets split by job type, search terms checked, and calls and forms tracked through to quotes and paid work.",
+    h1: "Google Ads for the jobs you want to book",
   },
   {
     key: "ppc-management",
@@ -338,8 +338,8 @@ export const pages: PageSpec[] = [
     kd: 17,
     title: "Facebook & Instagram Ads Agency | Sika Digital",
     description:
-      "Meta ads for Australian service businesses. Creative, targeting and Conversions API tracking that actually attributes leads.",
-    h1: "Give people a clear reason to stop and look.",
+      "Facebook and Instagram ads for Australian trades. Before-and-after job videos, short qualifying forms, and cost per booking tracked for each ad.",
+    h1: "Facebook and Instagram ads for tradies",
   },
   {
     key: "social-media-marketing",
@@ -390,8 +390,8 @@ export const pages: PageSpec[] = [
     kd: 39,
     title: "Web Design Agency Melbourne | Sika Digital",
     description:
-      "Fast, conversion-focused websites built to rank. In-house design and development, no templates.",
-    h1: "A website that makes your business easy to understand.",
+      "Fast, mobile-friendly websites for Australian trades, with quote forms that give your estimator the details they need.",
+    h1: "Web design and development for tradies",
   },
   {
     key: "ecommerce-web-design",
@@ -456,8 +456,8 @@ export const pages: PageSpec[] = [
     kd: 21,
     title: "AI Automation Agency Australia | Sika Digital",
     description:
-      "Automate the follow-up, the admin and the reporting. Practical AI workflows wired into your CRM.",
-    h1: "Find a useful place for AI in the work you already do.",
+      "Missed-call text back, job summaries and follow-up automation for Australian trade businesses, connected to the tools you already use.",
+    h1: "AI development and automation for tradies",
   },
   {
     key: "email-marketing",

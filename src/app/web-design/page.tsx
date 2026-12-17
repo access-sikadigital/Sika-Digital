@@ -1,7 +1,7 @@
 import { metadataFor } from "@/lib/metadata";
 import { CopyPage } from "@/components/sections/CopyPage";
 
-/* Copy: V1 doc for /web-design/ (config/copy-v1). */
+/* Copy: V2 trades copy for /web-design/ (config/copy-v2). */
 export const metadata = metadataFor("web-design");
 
 export default function Page() {

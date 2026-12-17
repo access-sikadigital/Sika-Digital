@@ -1,7 +1,7 @@
 import { metadataFor } from "@/lib/metadata";
 import { CopyPage } from "@/components/sections/CopyPage";
 
-/* Copy: V1 doc for /seo/ (config/copy-v1). */
+/* Copy: V2 trades copy for /seo/ (config/copy-v2). */
 export const metadata = metadataFor("seo");
 
 export default function Page() {
