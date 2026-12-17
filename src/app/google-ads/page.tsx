@@ -1,7 +1,7 @@
 import { metadataFor } from "@/lib/metadata";
 import { CopyPage } from "@/components/sections/CopyPage";
 
-/* Copy: V1 doc for /google-ads/ (config/copy-v1). */
+/* Copy: V2 trades copy for /google-ads/ (config/copy-v2). */
 export const metadata = metadataFor("google-ads");
 
 export default function Page() {

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { copyV1, type CopySection } from "@/config/copy-v1";
+import { copyV2 } from "@/config/copy-v2";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -9,6 +10,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitLines } from "@/components/motion/SplitLines";
 import { CTA } from "@/components/sections/CTA";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { BlockSection } from "@/components/sections/CopyBlocks";
 import { cn } from "@/lib/utils";
 
 /**
@@ -85,6 +87,11 @@ const CARD_LINKS: Record<string, string> = {
   "SEO and AI search": "/seo/",
   "Paid advertising": "/google-ads/",
   "Lead generation": "/lead-generation/",
+  "SEO and Google Maps": "/seo/",
+  "Google Ads": "/google-ads/",
+  "Facebook and Instagram ads": "/facebook-ads/",
+  "Website design": "/web-design/",
+  "AI and automation": "/ai-automation/",
 };
 
 /** Sentences that point somewhere else, the only ones that get links. */
@@ -159,6 +166,55 @@ function linkify(text: string, self: string): ReactNode[] {
   return out;
 }
 
+const INLINE_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+/** Strips [text](href) to its text, for places that cannot hold a link. */
+function stripLinks(text: string) {
+  return text.replace(INLINE_LINK, "$1");
+}
+
+/**
+ * Explicit [text](href) links from the copy doc, then the cross-link rules
+ * on the text between them. External links open in a new tab.
+ */
+function richText(text: string, self: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let last = 0;
+  let k = 0;
+  for (const m of text.matchAll(INLINE_LINK)) {
+    if (m.index > last)
+      out.push(
+        <Fragment key={`t${k++}`}>
+          {linkify(text.slice(last, m.index), self)}
+        </Fragment>
+      );
+    const [, label, href] = m;
+    out.push(
+      href!.startsWith("/") ? (
+        <Link key={`i${k++}`} href={href!} className={linkClass}>
+          {label}
+        </Link>
+      ) : (
+        <a
+          key={`i${k++}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          {label}
+        </a>
+      )
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length)
+    out.push(
+      <Fragment key={`t${k++}`}>{linkify(text.slice(last), self)}</Fragment>
+    );
+  return out;
+}
+
 /** Splits a closing heading into the CTA band's two drifting lines. */
 function ctaHeading(h2: string) {
   const words = h2.split(" ");
@@ -193,7 +249,7 @@ function Paras({
             lead && i === 0 ? "text-lead text-muted" : "text-body text-muted"
           )}
         >
-          {plain ? p : linkify(p, self)}
+          {plain ? stripLinks(p) : richText(p, self)}
         </p>
       ))}
     </>
@@ -214,9 +270,11 @@ function Section({
   const cols =
     section.items.length === 3
       ? "lg:grid-cols-3"
-      : section.items.length === 1
-        ? ""
-        : "sm:grid-cols-2";
+      : section.items.length === 5
+        ? "sm:grid-cols-2 lg:grid-cols-3"
+        : section.items.length === 1
+          ? ""
+          : "sm:grid-cols-2";
 
   return (
     <section
@@ -320,7 +378,7 @@ function Section({
 }
 
 export function CopyPage({ route }: { route: string }) {
-  const page = copyV1[route];
+  const page = copyV2[route] ?? copyV1[route];
   if (!page) throw new Error(`No V1 copy for ${route}`);
 
   const sections = page.sections.slice(0, -1);
@@ -336,7 +394,7 @@ export function CopyPage({ route }: { route: string }) {
         eyebrow={page.eyebrow}
         title={page.h1}
         titleMax="max-w-[16ch]"
-        intro={page.intro.join(" ")}
+        intro={stripLinks(page.intro.join(" "))}
       />
       <Container className="mt-10 lg:mt-12">
         <Reveal delay={0.2}>
@@ -347,9 +405,18 @@ export function CopyPage({ route }: { route: string }) {
       </Container>
 
       <div className="mt-24 lg:mt-36">
-        {sections.map((s, i) => (
-          <Section key={s.h2} section={s} index={i} self={route} />
-        ))}
+        {sections.map((s, i) =>
+          s.kind ? (
+            <BlockSection
+              key={s.h2}
+              section={s}
+              surface={i % 2 === 0}
+              render={(t) => richText(t, route)}
+            />
+          ) : (
+            <Section key={s.h2} section={s} index={i} self={route} />
+          )
+        )}
       </div>
 
       {isContact ? (
@@ -379,8 +446,14 @@ export function CopyPage({ route }: { route: string }) {
         <CTA
           copy={{
             eyebrow: "Start here",
-            ...ctaHeading(closing.h2),
-            copy: closing.paras.join(" "),
+            ...(closing.ctaLines
+              ? {
+                  line1: closing.ctaLines[0],
+                  line2: closing.ctaLines[1],
+                  accent: closing.ctaLines[2],
+                }
+              : ctaHeading(closing.h2)),
+            copy: stripLinks(closing.paras.join(" ")),
           }}
         />
       )}

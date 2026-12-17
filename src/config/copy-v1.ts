@@ -12,6 +12,9 @@
 
 export type CopyItem = { h3: string; paras: string[] };
 export type CopySection = {
+  /** Layout. Unset: split (paras only) or numbered cards (with items).
+      See components/sections/CopyBlocks for the others. */
+  kind?: "steps" | "checklist" | "fit" | "faq" | "statement";
   h2: string;
   paras: string[];
   items: CopyItem[];
@@ -19,6 +22,9 @@ export type CopySection = {
   after: string[];
   /** Set on the closing section only. */
   cta?: string;
+  /** Closing section only: how the blue band's headline breaks
+      (line 1, line 2, accented end). Defaults to an even split of h2. */
+  ctaLines?: [string, string, string];
 };
 export type CopyPageData = {
   name: string;

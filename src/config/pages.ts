@@ -127,10 +127,10 @@ export const pages: PageSpec[] = [
     template: "about",
     tier: 1,
     primaryKeyword: "sika digital",
-    title: "About Sika Digital | Melbourne Growth Agency",
+    title: "About Sika Digital | Melbourne Marketing Agency",
     description:
-      "Founded by a licensed electrician turned marketer. Meet the in-house team behind Sika Digital's SEO, Google Ads and web work.",
-    h1: "Built by people who have run a trade business.",
+      "A Melbourne marketing agency for renovation, roofing, solar, demolition and joinery businesses, founded by a former licensed electrician.",
+    h1: "Marketing from someone who’s worked on the tools.",
   },
   {
     key: "results",
@@ -203,8 +203,8 @@ export const pages: PageSpec[] = [
     kd: 63,
     title: "Digital Marketing Services | Sika Digital",
     description:
-      "SEO, Google Ads, Meta ads, web design, lead generation and AI automation, built for Australian service and trade businesses.",
-    h1: "Choose the help your business needs next.",
+      "SEO, Google Ads, Facebook ads, websites and automation for renovation, roofing, solar, demolition and joinery businesses.",
+    h1: "More enquiries for the work you want.",
   },
 
   /* ── SEO cluster ──────────────────────────────────────────────────────── */
@@ -221,8 +221,8 @@ export const pages: PageSpec[] = [
     kd: 35,
     title: "SEO Agency Melbourne | Sika Digital",
     description:
-      "SEO that brings qualified enquiries, not vanity rankings. Technical, on-page, local and content SEO for Australian service businesses.",
-    h1: "SEO that helps customers find you on Google and ChatGPT.",
+      "Local SEO and Google Maps for builders, roofers and solar installers. Show up when locals search for what you do.",
+    h1: "Show up when locals search for what you do.",
   },
   {
     key: "local-seo",
@@ -304,8 +304,8 @@ export const pages: PageSpec[] = [
     kd: 27,
     title: "Google Ads Agency Melbourne | Sika Digital",
     description:
-      "Google Ads management that optimises for qualified leads, not cheap clicks. Transparent reporting, no lock-in contracts.",
-    h1: "Google Ads that put your offer in front of the right people.",
+      "Google Ads for renovation, roofing, solar and building businesses. Be the first call when someone needs a quote, and only pay for the right searches.",
+    h1: "Be the first call when someone needs a quote.",
   },
   {
     key: "ppc-management",
@@ -338,8 +338,8 @@ export const pages: PageSpec[] = [
     kd: 17,
     title: "Facebook & Instagram Ads Agency | Sika Digital",
     description:
-      "Meta ads for Australian service businesses. Creative, targeting and Conversions API tracking that actually attributes leads.",
-    h1: "Give people a clear reason to stop and look.",
+      "Facebook and Instagram ads that show your finished jobs to homeowners planning a renovation, roof or solar install.",
+    h1: "Put your best work in front of homeowners.",
   },
   {
     key: "social-media-marketing",
@@ -390,8 +390,8 @@ export const pages: PageSpec[] = [
     kd: 39,
     title: "Web Design Agency Melbourne | Sika Digital",
     description:
-      "Fast, conversion-focused websites built to rank. In-house design and development, no templates.",
-    h1: "A website that makes your business easy to understand.",
+      "Fast, simple websites for building and home improvement businesses that show your work and make it easy to ask for a quote.",
+    h1: "A website that turns visitors into quote requests.",
   },
   {
     key: "ecommerce-web-design",
@@ -456,8 +456,8 @@ export const pages: PageSpec[] = [
     kd: 21,
     title: "AI Automation Agency Australia | Sika Digital",
     description:
-      "Automate the follow-up, the admin and the reporting. Practical AI workflows wired into your CRM.",
-    h1: "Find a useful place for AI in the work you already do.",
+      "Missed-call text back, enquiry follow-up and review requests, so you never lose a job because you were on site.",
+    h1: "Never lose a job to a missed call.",
   },
   {
     key: "email-marketing",
