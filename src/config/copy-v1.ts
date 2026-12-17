@@ -12,6 +12,9 @@
 
 export type CopyItem = { h3: string; paras: string[] };
 export type CopySection = {
+  /** Layout. Unset: split (paras only) or numbered cards (with items).
+      See components/sections/CopyBlocks for the others. */
+  kind?: "steps" | "checklist" | "fit" | "faq" | "statement";
   h2: string;
   paras: string[];
   items: CopyItem[];

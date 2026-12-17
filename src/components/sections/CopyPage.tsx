@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitLines } from "@/components/motion/SplitLines";
 import { CTA } from "@/components/sections/CTA";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { BlockSection } from "@/components/sections/CopyBlocks";
 import { cn } from "@/lib/utils";
 
 /**
@@ -86,10 +87,10 @@ const CARD_LINKS: Record<string, string> = {
   "SEO and AI search": "/seo/",
   "Paid advertising": "/google-ads/",
   "Lead generation": "/lead-generation/",
-  "SEO and local search": "/seo/",
+  "SEO and Google Maps": "/seo/",
   "Google Ads": "/google-ads/",
-  "Meta Ads": "/facebook-ads/",
-  "Web design and development": "/web-design/",
+  "Facebook and Instagram ads": "/facebook-ads/",
+  "Website design": "/web-design/",
   "AI and automation": "/ai-automation/",
 };
 
@@ -269,9 +270,11 @@ function Section({
   const cols =
     section.items.length === 3
       ? "lg:grid-cols-3"
-      : section.items.length === 1
-        ? ""
-        : "sm:grid-cols-2";
+      : section.items.length === 5
+        ? "sm:grid-cols-2 lg:grid-cols-3"
+        : section.items.length === 1
+          ? ""
+          : "sm:grid-cols-2";
 
   return (
     <section
@@ -402,9 +405,18 @@ export function CopyPage({ route }: { route: string }) {
       </Container>
 
       <div className="mt-24 lg:mt-36">
-        {sections.map((s, i) => (
-          <Section key={s.h2} section={s} index={i} self={route} />
-        ))}
+        {sections.map((s, i) =>
+          s.kind ? (
+            <BlockSection
+              key={s.h2}
+              section={s}
+              surface={i % 2 === 0}
+              render={(t) => richText(t, route)}
+            />
+          ) : (
+            <Section key={s.h2} section={s} index={i} self={route} />
+          )
+        )}
       </div>
 
       {isContact ? (
