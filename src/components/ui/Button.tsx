@@ -215,10 +215,10 @@ export function Button({
   );
 
   if (href) {
-    /* Anything not starting with "/" leaves the site. `noreferrer` alongside
+    /* Only http(s) links leave the site; a mailto: must not open a blank tab. `noreferrer` alongside
        `noopener` because older browsers only honour the former, and a referrer
        leak from a lead-gen site is worth avoiding. */
-    const external = !href.startsWith("/");
+    const external = /^https?:/.test(href);
     return (
       <Link
         href={href}
