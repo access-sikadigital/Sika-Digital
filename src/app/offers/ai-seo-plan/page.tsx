@@ -12,6 +12,7 @@ import { Container } from "@/components/ui/Container";
 import {
   AddOn,
   AddOnLink,
+  Benefits,
   OfferFooter,
   OfferHero,
   OrderBand,
@@ -59,6 +60,8 @@ export default function AiSeoPlanPage() {
           </>
         }
       />
+
+      <Benefits items={setup.benefits} />
 
       <section
         aria-label="What you get"

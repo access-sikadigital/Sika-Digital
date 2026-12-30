@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
-import { notIncluded } from "@/config/offers";
+import { notIncluded, type Benefit } from "@/config/offers";
 import { NOISE, TORN } from "@/lib/torn";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -93,6 +93,28 @@ export function Tick() {
     >
       <path d="M4 12.5 10 18.5 20.5 6" />
     </svg>
+  );
+}
+
+/** Why the work matters to the client, in three points. */
+export function Benefits({ items }: { items: Benefit[] }) {
+  return (
+    <section
+      aria-label="Why it matters"
+      className="theme-light bg-background py-16 text-foreground lg:py-24"
+    >
+      <Container>
+        <h2 className={h2}>Why it matters</h2>
+        <ul className="mt-10 grid gap-9 lg:grid-cols-3 lg:gap-12">
+          {items.map((b) => (
+            <li key={b.title} className="border-t-2 border-blue pt-6">
+              <h3 className="font-display text-h4 leading-tight">{b.title}</h3>
+              <p className="mt-3 text-lead text-muted">{b.copy}</p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 }
 

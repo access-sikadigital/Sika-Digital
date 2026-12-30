@@ -20,6 +20,8 @@ export const prices = {
   setupAfter: 599,
   care: 199,
   growth: 349,
+  /** The Found package, from the Package Spec. */
+  found: 795,
   /** Plan minimum, in months. */
   minMonths: 3,
 };
@@ -42,6 +44,20 @@ export const setup = {
   highlight: "about your business.",
   intro:
     "We check what AI tools say about your business and fix your online business details. You pay once, with no ongoing subscription.",
+  benefits: [
+    {
+      title: "Know what customers are told",
+      copy: "People can now ask ChatGPT or Google's AI for a local business. You'll see what those tools say about yours.",
+    },
+    {
+      title: "Give AI the right details",
+      copy: "These tools use information they find online. We correct yours, so there's less chance of old or missing details.",
+    },
+    {
+      title: "It helps normal searches too",
+      copy: "The same fixes put the right details in front of people using Google, Bing and Apple Maps.",
+    },
+  ] as Benefit[],
   included: [
     {
       title: "We check 10 customer questions",
@@ -66,11 +82,16 @@ export const setup = {
   ],
 };
 
+export type Benefit = { title: string; copy: string };
+
 export type Plan = {
   name: string;
   price: number;
+  /** One line on what the plan is for. */
+  copy: string;
   lead: string;
   items: string[];
+  recommended?: boolean;
 };
 
 export const plans = {
@@ -80,34 +101,71 @@ export const plans = {
   highlight: "Google Business Profile.",
   intro:
     "Every month we add photos and posts, reply to customer reviews and keep your business details updated.",
-  care: {
-    name: "Care",
-    price: prices.care,
-    lead: "Every month:",
-    items: [
-      "2 Google posts",
-      "2 of your photos added",
-      "Up to 10 review replies",
-      "Your hours and services checked",
-    ],
-  } as Plan,
-  growth: {
-    name: "Growth",
-    price: prices.growth,
-    lead: "Everything in Care, with more every month:",
-    items: [
-      "4 Google posts",
-      "6 of your photos added",
-      "Up to 25 review replies",
-      "Bing and Apple Maps kept up to date too",
-      "Your Google ranking checked for 10 local searches",
-    ],
-  } as Plan,
-  both: "Both plans include a short monthly report and a link customers can use to leave you a review.",
+  benefits: [
+    {
+      title: "Customers see the right details",
+      copy: "Your profile shows your hours, services, photos and reviews on Google Search and Maps. Google says businesses with complete, accurate details are more likely to show in local results.",
+    },
+    {
+      title: "Your business looks active",
+      copy: "Recent job photos and answered reviews show people you're still working and you look after your customers.",
+    },
+    {
+      title: "You don't have to do it",
+      copy: "Posts, photos, replies and checks get done every month while you're on the tools.",
+    },
+  ] as Benefit[],
+  list: [
+    {
+      name: "Care",
+      price: prices.care,
+      copy: "Keeps your profile up to date.",
+      lead: "Every month:",
+      items: [
+        "2 Google posts",
+        "2 of your photos added",
+        "Up to 10 review replies",
+        "Your hours and services checked",
+        "A link customers can use to review you",
+        "A short report",
+      ],
+    },
+    {
+      name: "Growth",
+      price: prices.growth,
+      copy: "More activity, more replies, and Bing and Apple Maps too.",
+      lead: "Every month:",
+      items: [
+        "4 Google posts",
+        "6 of your photos added",
+        "Up to 25 review replies",
+        "Your hours and services checked",
+        "A review link, and a reminder to ask customers",
+        "Bing and Apple Maps kept up to date",
+        "Your Google ranking checked for 10 local searches",
+        "A one-page report",
+      ],
+      recommended: true,
+    },
+    {
+      /** The Found package. Keep in step with the Package Spec. */
+      name: "Found",
+      price: prices.found,
+      copy: "Your Google profile, your website and your missed calls.",
+      lead: "Everything in Growth, plus:",
+      items: [
+        "2 new suburb or service pages on your website every month",
+        "5 new directory listings every month",
+        "Every review replied to",
+        "Review requests sent to customers automatically",
+        "Missed calls get a text back automatically",
+      ],
+    },
+  ] as Plan[],
 };
 
 export const notIncluded =
-  "Each order covers one business at one location. New website pages, paid ads, photo shoots, chatbots and recovering a suspended profile are quoted separately.";
+  "Each order covers one business at one location. Paid ads, extra website pages, photo shoots, chatbots and recovering a suspended profile are quoted separately.";
 
 export const setupFaqs = [
   {
@@ -135,6 +193,6 @@ export const planFaqs = [
   },
   {
     q: "What do you need from me?",
-    a: "Access to your Google profile, and photos from real jobs. We write the posts and replies.",
+    a: "Access to your Google profile, and photos from real jobs. We write the posts and replies. Found also needs access to your website.",
   },
 ];

@@ -13,6 +13,7 @@ import { Container } from "@/components/ui/Container";
 import {
   AddOn,
   AddOnLink,
+  Benefits,
   OfferFooter,
   OfferHero,
   Questions,
@@ -33,21 +34,27 @@ export const metadata: Metadata = {
 const first = (monthly: number, setup = 0) =>
   money(monthly * prices.minMonths + setup);
 
-function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
+function PlanCard({ plan }: { plan: Plan }) {
   return (
     <article
       className={cn(
-        "flex flex-col rounded-card border border-line-strong bg-surface p-6 text-foreground sm:p-10",
-        className
+        "flex flex-col rounded-card border border-line-strong bg-surface p-6 text-foreground sm:p-9",
+        plan.recommended && "theme-blue bg-background"
       )}
     >
-      <h3 className="font-display text-h3">{plan.name}</h3>
-      <p className="mt-5 font-display text-h1">
-        {money(plan.price)}
-        <span className="ml-2 font-sans text-lead tracking-normal text-foreground/85">
-          + GST a month
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-display text-h3">{plan.name}</h3>
+        {plan.recommended && (
+          <p className="rounded-sm bg-lime px-3 py-1 text-body font-semibold text-ink">
+            Recommended
+          </p>
+        )}
+      </div>
+      <p className="mt-4 text-lead text-foreground/85 lg:min-h-[4.5em]">
+        {plan.copy}
       </p>
+      <p className="mt-5 font-display text-h1">{money(plan.price)}</p>
+      <p className="mt-2 text-lead text-foreground/85">+ GST a month</p>
       <p className="mt-9 text-lead font-semibold">{plan.lead}</p>
       <ul className="mt-5 mb-10 space-y-4 text-lead">
         {plan.items.map((item) => (
@@ -102,6 +109,8 @@ export default function GbpPlanPage() {
         }
       />
 
+      <Benefits items={plans.benefits} />
+
       <section
         id="order"
         aria-label="Choose your plan"
@@ -109,25 +118,22 @@ export default function GbpPlanPage() {
       >
         <Container>
           <h2 className={offerH2}>Choose your plan</h2>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <PlanCard plan={plans.care} />
-            <PlanCard
-              plan={plans.growth}
-              className="theme-blue bg-background"
-            />
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {plans.list.map((plan) => (
+              <PlanCard key={plan.name} plan={plan} />
+            ))}
           </div>
-          <p className="mt-8 max-w-3xl text-lead text-muted">{plans.both}</p>
         </Container>
       </section>
 
       <AddOn
-        title={`Add the AI SEO Plan for ${money(prices.setupWithPlan)} when you start either plan`}
+        title={`Add the AI SEO Plan for ${money(prices.setupWithPlan)} when you start any plan`}
         action={
           <>
             <Button
               href={orderLink(
                 "Google Business Profile plan + AI SEO Plan",
-                "Monthly plan (Care or Growth):\n"
+                "Monthly plan (Care, Growth or Found):\n"
               )}
               variant="solid"
               size="lg"
@@ -143,9 +149,13 @@ export default function GbpPlanPage() {
           Pay once, plus GST. Order by {dates.ends}.
         </p>
         <p>
-          Total over the first {prices.minMonths} months:{" "}
-          {first(prices.care, prices.setupWithPlan)} + GST with Care, or{" "}
-          {first(prices.growth, prices.setupWithPlan)} + GST with Growth.
+          Total over the first {prices.minMonths} months, plus GST:{" "}
+          {plans.list
+            .map(
+              (p) => `${first(p.price, prices.setupWithPlan)} with ${p.name}`
+            )
+            .join(", ")}
+          .
         </p>
       </AddOn>
       <Questions faqs={planFaqs} />
