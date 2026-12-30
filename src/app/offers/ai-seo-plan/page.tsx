@@ -46,7 +46,7 @@ export default function AiSeoPlanPage() {
               size="lg"
               className="mt-7 w-full sm:w-auto"
             >
-              Order the AI SEO Plan
+              Order AI SEO Plan
             </Button>
           </>
         }

@@ -39,34 +39,34 @@ export const routes = {
 
 export const setup = {
   name: "AI SEO Plan",
-  line: "Easier to find",
-  highlight: "in AI search.",
+  line: "See what AI says",
+  highlight: "about your business.",
   intro:
-    "People now ask ChatGPT and Google's AI for a local business, as well as searching. We get your details right in the places those tools can look.",
+    "We check what AI tools say about your business, fix your online business details and update your website with information customers commonly look for. You pay once, with no ongoing subscription.",
   specs: [
     {
       title: "10 customer questions, checked twice",
-      copy: "We ask ChatGPT, Google AI Mode and Microsoft Copilot 10 questions your customers would ask. Once before we start, and again 30 days after.",
+      copy: "We check 10 customer questions in ChatGPT, Google AI Mode and Microsoft Copilot before we start, and again after 30 days.",
     },
     {
       title: "Google Business Profile",
-      copy: "Categories, services, hours, service area and contact details checked and fixed.",
+      copy: "We check and fix your categories, services, hours, service area and contact details.",
     },
     {
       title: "ChatGPT business profile",
-      copy: "We help you claim it, if OpenAI accepts your business. Allow 15 minutes. You may need photo ID.",
+      copy: "We help you claim your ChatGPT business profile if OpenAI accepts your business. Allow 15 minutes. Photo ID may be needed.",
     },
     {
       title: "Bing listing",
-      copy: "Your business added to Bing, or your current listing claimed and corrected.",
+      copy: "We set up or update your Bing business listing.",
     },
     {
       title: "Apple Maps listing",
-      copy: "Claimed and filled in. If Apple doesn't accept your type of business, we set up two directory listings instead.",
+      copy: "We set up your Apple Maps listing, or two business directory listings if Apple does not accept your business type.",
     },
     {
       title: "One page of your website",
-      copy: "Your business facts and six common questions added to a page you already have. We also check that AI tools aren't blocked from reading your site.",
+      copy: "We add business facts and six common questions to one existing website page, and check whether AI tools can read your site.",
     },
     {
       title: "One-page report",
@@ -91,35 +91,35 @@ export const setup = {
 
 export const plans = {
   name: "GBP Plan",
-  line: "Your Google profile,",
-  highlight: "looked after.",
+  line: "We look after your",
+  highlight: "Google Business Profile.",
   intro:
-    "The GBP Plan looks after your Google Business Profile, the listing people see on Google Search and Maps. We do the posts, photos and review replies every month. Pick Care or Growth.",
+    "We look after your Google Business Profile every month, keep your business details updated, add photos and posts, and reply to customer reviews. Choose the plan that suits your business.",
   care: {
     name: "GBP Plan Care",
-    copy: "Keeps your profile correct and active.",
+    copy: "Regular care to keep your Google profile active and up to date.",
   },
   growth: {
     name: "GBP Plan Growth",
-    copy: "More posts, photos and replies, and a monthly check on where you show up locally.",
+    copy: "More posts, photos and review replies, plus listing updates and local Google ranking checks.",
   },
   /** [what, Care, Growth]. `false` shows as "Not included". */
   rows: [
-    ["Google posts", "2 a month", "4 a month"],
-    ["Your photos added", "2 a month", "6 a month"],
+    ["Google posts, written and published", "2 a month", "4 a month"],
+    ["Photos you provide, added", "2 a month", "6 a month"],
     [
-      "Review replies, written by a person",
+      "Review replies, all written by a person",
       "Up to 10 a month",
       "Up to 25 a month",
     ],
-    ["Hours, services and unwanted edits checked", "Monthly", "Monthly"],
+    ["Hours, services and unwanted changes checked", "Monthly", "Monthly"],
     [
-      "Review link and request message",
+      "Customer review link",
       "Set up once",
       "Set up once, plus a monthly reminder",
     ],
-    ["Bing and Apple details kept matching", false, "Included"],
-    ["Local ranking check", false, "10 search terms a month"],
+    ["Bing and Apple Maps details kept consistent", false, "Included"],
+    ["Google rankings checked", false, "10 local search terms a month"],
     ["Monthly report", "Half a page", "One page"],
   ] as [string, string | false, string | false][],
 };
@@ -135,27 +135,27 @@ export const notIncluded = [
 
 export const setupFaqs = [
   {
-    q: "Will ChatGPT recommend my business?",
-    a: "We can't promise that, and neither can anyone else. We fix the information these tools can find about you. They choose what to show.",
+    q: "How long does the work take?",
+    a: "About 10 business days once we have access. We repeat the AI checks after 30 days.",
   },
   {
-    q: "Do I need the GBP Plan as well?",
-    a: "No. The AI SEO Plan is one-off work you can order on its own. The GBP Plan keeps your Google profile active and correct afterwards.",
+    q: "Will ChatGPT or Google recommend my business?",
+    a: "We cannot guarantee recommendations, rankings or enquiries.",
   },
   {
-    q: "What if I'm planning a new website?",
-    a: `What you pay for the AI SEO Plan comes off a website build signed by ${dates.websiteCredit}.`,
+    q: "What if I need a new website?",
+    a: `The amount you pay for this plan will be deducted from a website build signed by ${dates.websiteCredit}.`,
   },
 ];
 
 export const planFaqs = [
   {
-    q: "Will I rank higher on Google?",
-    a: "There's no guarantee. Google looks at how well you match the search, how close you are and how well known you are, including your reviews. Posts keep your profile current. They aren't a ranking trick.",
+    q: "Am I locked into a contract?",
+    a: `${prices.minMonths} months to start, then month to month. There is no setup fee for either plan.`,
   },
   {
-    q: "Is there a lock-in?",
-    a: `${prices.minMonths} months to start, then month to month. No setup fee.`,
+    q: "Will this improve my Google rankings or bring more enquiries?",
+    a: "We cannot guarantee rankings or enquiries. Our job is to keep your business profile updated and maintained.",
   },
   {
     q: "What do you need from me?",

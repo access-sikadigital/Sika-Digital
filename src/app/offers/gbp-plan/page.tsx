@@ -64,7 +64,7 @@ export default function GbpPlanPage() {
               size="lg"
               className="mt-7 w-full sm:w-auto"
             >
-              Compare the plans
+              Choose your plan
             </Button>
           </>
         }
