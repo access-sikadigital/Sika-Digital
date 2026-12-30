@@ -26,7 +26,6 @@ export const prices = {
 
 export const dates = {
   ends: "Friday 29 January 2027",
-  endsShort: "29 January",
   websiteCredit: "31 March 2027",
 };
 
@@ -42,101 +41,78 @@ export const setup = {
   line: "See what AI says",
   highlight: "about your business.",
   intro:
-    "We check what AI tools say about your business, fix your online business details and update your website with information customers commonly look for. You pay once, with no ongoing subscription.",
-  specs: [
+    "We check what AI tools say about your business and fix your online business details. You pay once, with no ongoing subscription.",
+  included: [
     {
-      title: "10 customer questions, checked twice",
-      copy: "We check 10 customer questions in ChatGPT, Google AI Mode and Microsoft Copilot before we start, and again after 30 days.",
+      title: "We check 10 customer questions",
+      copy: "In ChatGPT, Google AI Mode and Microsoft Copilot. Once before we start, and again after 30 days.",
     },
     {
-      title: "Google Business Profile",
-      copy: "We check and fix your categories, services, hours, service area and contact details.",
+      title: "We fix your Google, Bing and Apple Maps listings",
+      copy: "If Apple does not accept your business type, we set up two business directory listings instead.",
     },
     {
-      title: "ChatGPT business profile",
-      copy: "We help you claim your ChatGPT business profile if OpenAI accepts your business. Allow 15 minutes. Photo ID may be needed.",
+      title: "We help you claim your ChatGPT business profile",
+      copy: "If OpenAI accepts your business. Allow 15 minutes. Photo ID may be needed.",
     },
     {
-      title: "Bing listing",
-      copy: "We set up or update your Bing business listing.",
+      title: "We update one page of your website",
+      copy: "We add your business facts and six common questions, and check whether AI tools can read your site.",
     },
     {
-      title: "Apple Maps listing",
-      copy: "We set up your Apple Maps listing, or two business directory listings if Apple does not accept your business type.",
-    },
-    {
-      title: "One page of your website",
-      copy: "We add business facts and six common questions to one existing website page, and check whether AI tools can read your site.",
-    },
-    {
-      title: "One-page report",
-      copy: "What we fixed, what each tool said before and after, and anything still to do.",
+      title: "You get a one-page report",
+      copy: "What we fixed, and what each AI tool said before and after.",
     },
   ],
-  steps: [
-    {
-      title: "You give us access",
-      copy: "Your Google profile and website, plus 10 or more photos of real jobs.",
-    },
-    {
-      title: "We do the work",
-      copy: "About 10 business days once we have access. Google, Apple and Microsoft then run their own checks.",
-    },
-    {
-      title: "We check again",
-      copy: "30 days later we ask the same 10 questions and send your report.",
-    },
-  ],
+};
+
+export type Plan = {
+  name: string;
+  price: number;
+  lead: string;
+  items: string[];
 };
 
 export const plans = {
-  name: "GBP Plan",
+  /** Page title. The team calls it the GBP Plan; clients may not know "GBP". */
+  name: "Google Business Profile plans",
   line: "We look after your",
   highlight: "Google Business Profile.",
   intro:
-    "We look after your Google Business Profile every month, keep your business details updated, add photos and posts, and reply to customer reviews. Choose the plan that suits your business.",
+    "Every month we add photos and posts, reply to customer reviews and keep your business details updated.",
   care: {
-    name: "GBP Plan Care",
-    copy: "Regular care to keep your Google profile active and up to date.",
-  },
+    name: "Care",
+    price: prices.care,
+    lead: "Every month:",
+    items: [
+      "2 Google posts",
+      "2 of your photos added",
+      "Up to 10 review replies",
+      "Your hours and services checked",
+    ],
+  } as Plan,
   growth: {
-    name: "GBP Plan Growth",
-    copy: "More posts, photos and review replies, plus listing updates and local Google ranking checks.",
-  },
-  /** [what, Care, Growth]. `false` shows as "Not included". */
-  rows: [
-    ["Google posts, written and published", "2 a month", "4 a month"],
-    ["Photos you provide, added", "2 a month", "6 a month"],
-    [
-      "Review replies, all written by a person",
-      "Up to 10 a month",
-      "Up to 25 a month",
+    name: "Growth",
+    price: prices.growth,
+    lead: "Everything in Care, with more every month:",
+    items: [
+      "4 Google posts",
+      "6 of your photos added",
+      "Up to 25 review replies",
+      "Bing and Apple Maps kept up to date too",
+      "Your Google ranking checked for 10 local searches",
     ],
-    ["Hours, services and unwanted changes checked", "Monthly", "Monthly"],
-    [
-      "Customer review link",
-      "Set up once",
-      "Set up once, plus a monthly reminder",
-    ],
-    ["Bing and Apple Maps details kept consistent", false, "Included"],
-    ["Google rankings checked", false, "10 local search terms a month"],
-    ["Monthly report", "Half a page", "One page"],
-  ] as [string, string | false, string | false][],
+  } as Plan,
+  both: "Both plans include a short monthly report and a link customers can use to leave you a review.",
 };
 
-export const notIncluded = [
-  "New website pages",
-  "Extra locations",
-  "Paid ads",
-  "Chatbots and custom automations",
-  "Photo shoots",
-  "Recovering a suspended profile",
-];
+export const notIncluded =
+  "Each order covers one business at one location. New website pages, paid ads, photo shoots, chatbots and recovering a suspended profile are quoted separately.";
 
 export const setupFaqs = [
   {
-    q: "How long does the work take?",
-    a: "About 10 business days once we have access. We repeat the AI checks after 30 days.",
+    q: "How long does it take?",
+    a: "About 10 business days once we have access to your Google profile and website. We repeat the AI checks after 30 days.",
   },
   {
     q: "Will ChatGPT or Google recommend my business?",
@@ -151,14 +127,14 @@ export const setupFaqs = [
 export const planFaqs = [
   {
     q: "Am I locked into a contract?",
-    a: `${prices.minMonths} months to start, then month to month. There is no setup fee for either plan.`,
+    a: `${prices.minMonths} months to start, then month to month. There is no setup fee.`,
   },
   {
-    q: "Will this improve my Google rankings or bring more enquiries?",
-    a: "We cannot guarantee rankings or enquiries. Our job is to keep your business profile updated and maintained.",
+    q: "Will this improve my rankings or bring more enquiries?",
+    a: "We cannot guarantee rankings or enquiries. Our job is to keep your profile updated and maintained.",
   },
   {
     q: "What do you need from me?",
-    a: "Manager access to your Google profile and photos from real jobs. We write the posts and replies.",
+    a: "Access to your Google profile, and photos from real jobs. We write the posts and replies.",
   },
 ];

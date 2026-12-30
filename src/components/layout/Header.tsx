@@ -282,7 +282,7 @@ export function Header() {
                 arrow
               >
                 {isOffer
-                  ? "Choose an option"
+                  ? "Order now"
                   : isLanding
                     ? landingCta
                     : siteConfig.offer.primary.label}

@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
-import { money, planFaqs, plans, prices } from "@/config/offers";
+import {
+  dates,
+  money,
+  planFaqs,
+  plans,
+  prices,
+  routes,
+  type Plan,
+} from "@/config/offers";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import {
-  Bundle,
+  AddOn,
+  AddOnLink,
+  OfferFooter,
   OfferHero,
-  Order,
   Questions,
-  bundleOptions,
+  Tick,
   offerH2,
   orderLink,
 } from "@/components/offers/OfferParts";
@@ -21,24 +30,52 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const minimum = (monthly: number) =>
-  `${money(monthly * prices.minMonths)} + GST in total over the first ${prices.minMonths} months.`;
+const first = (monthly: number, setup = 0) =>
+  money(monthly * prices.minMonths + setup);
 
-const columns = [
-  { ...plans.care, price: prices.care, col: 1 as const, theme: "" },
-  {
-    ...plans.growth,
-    price: prices.growth,
-    col: 2 as const,
-    theme: "theme-blue",
-  },
-];
+function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
+  return (
+    <article
+      className={cn(
+        "flex flex-col rounded-card border border-line-strong bg-surface p-6 text-foreground sm:p-10",
+        className
+      )}
+    >
+      <h3 className="font-display text-h3">{plan.name}</h3>
+      <p className="mt-5 font-display text-h1">
+        {money(plan.price)}
+        <span className="ml-2 font-sans text-lead tracking-normal text-foreground/85">
+          + GST a month
+        </span>
+      </p>
+      <p className="mt-9 text-lead font-semibold">{plan.lead}</p>
+      <ul className="mt-5 mb-10 space-y-4 text-lead">
+        {plan.items.map((item) => (
+          <li key={item} className="flex gap-3">
+            <Tick />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <Button
+        href={orderLink(`Google Business Profile plan, ${plan.name}`)}
+        size="lg"
+        className="mt-auto w-full"
+      >
+        {`Order ${plan.name}`}
+      </Button>
+      <p className="mt-5 text-lead text-foreground/85">
+        {prices.minMonths}-month minimum, {first(plan.price)} + GST in total.
+        Then month to month.
+      </p>
+    </article>
+  );
+}
 
 export default function GbpPlanPage() {
   return (
     <>
       <OfferHero
-        name={plans.name}
         line={plans.line}
         highlight={plans.highlight}
         intro={plans.intro}
@@ -46,21 +83,16 @@ export default function GbpPlanPage() {
         price={
           <>
             <p className="font-display text-h2">
-              {money(prices.care)}
-              <span className="mx-3 font-sans text-lead tracking-normal text-foreground/85">
-                or
+              <span className="mr-3 font-sans text-lead tracking-normal text-foreground/85">
+                From
               </span>
-              {money(prices.growth)}
+              {money(prices.care)}
               <span className="ml-3 font-sans text-lead tracking-normal text-foreground/85">
                 + GST a month
               </span>
             </p>
-            <p className="mt-2 text-body text-muted">
-              {prices.minMonths} months to start, then month to month. No setup
-              fee.
-            </p>
             <Button
-              href="/offers/gbp-plan/#plans"
+              href="/offers/gbp-plan/#order"
               size="lg"
               className="mt-7 w-full sm:w-auto"
             >
@@ -71,68 +103,53 @@ export default function GbpPlanPage() {
       />
 
       <section
-        id="plans"
-        aria-label="Care and Growth"
+        id="order"
+        aria-label="Choose your plan"
         className="border-t border-line py-20 lg:py-28"
       >
         <Container>
-          <h2 className={offerH2}>Care or Growth, set work each month</h2>
+          <h2 className={offerH2}>Choose your plan</h2>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {columns.map((p) => (
-              <article
-                key={p.name}
-                className={cn(
-                  "flex flex-col rounded-card border border-line-strong bg-surface p-6 text-foreground sm:p-9",
-                  p.theme && `${p.theme} bg-background`
-                )}
-              >
-                <h3 className="font-display text-h3">{p.name}</h3>
-                <p className="mt-4 text-body text-muted lg:min-h-14">
-                  {p.copy}
-                </p>
-                <p className="mt-6 font-display text-h1">
-                  {money(p.price)}
-                  <span className="ml-2 font-sans text-body tracking-normal text-muted">
-                    + GST a month
-                  </span>
-                </p>
-                <p className="mt-3 text-small text-muted">{minimum(p.price)}</p>
-                <Button href={orderLink(p.name)} className="mt-7 w-full">
-                  {`Order ${p.name}`}
-                </Button>
-                <dl className="mt-9 border-t border-line-strong">
-                  {plans.rows.map((row) => (
-                    <div
-                      key={row[0]}
-                      className="grid grid-cols-2 gap-5 border-b border-line py-4 text-small lg:min-h-20 lg:items-center"
-                    >
-                      <dt className="text-muted">{row[0]}</dt>
-                      <dd
-                        className={row[p.col] ? "font-semibold" : "text-faint"}
-                      >
-                        {row[p.col] || "Not included"}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            ))}
+            <PlanCard plan={plans.care} />
+            <PlanCard
+              plan={plans.growth}
+              className="theme-blue bg-background"
+            />
           </div>
+          <p className="mt-8 max-w-3xl text-lead text-muted">{plans.both}</p>
         </Container>
       </section>
 
-      <Bundle on="plans" />
+      <AddOn
+        title={`Add the AI SEO Plan for ${money(prices.setupWithPlan)} when you start either plan`}
+        action={
+          <>
+            <Button
+              href={orderLink(
+                "Google Business Profile plan + AI SEO Plan",
+                "Monthly plan (Care or Growth):\n"
+              )}
+              variant="solid"
+              size="lg"
+            >
+              Order both
+            </Button>
+            <AddOnLink href={routes.setup} label="See what's included" />
+          </>
+        }
+      >
+        <p>
+          We check what AI tools say about your business and fix your details.
+          Pay once, plus GST. Order by {dates.ends}.
+        </p>
+        <p>
+          Total over the first {prices.minMonths} months:{" "}
+          {first(prices.care, prices.setupWithPlan)} + GST with Care, or{" "}
+          {first(prices.growth, prices.setupWithPlan)} + GST with Growth.
+        </p>
+      </AddOn>
       <Questions faqs={planFaqs} />
-      <Order
-        options={[
-          ...columns.map((p) => ({
-            name: p.name,
-            price: `${money(p.price)} a month`,
-            note: minimum(p.price),
-          })),
-          ...bundleOptions,
-        ]}
-      />
+      <OfferFooter />
     </>
   );
 }

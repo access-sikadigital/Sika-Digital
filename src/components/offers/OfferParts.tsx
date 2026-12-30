@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
-import { dates, money, notIncluded, prices, routes } from "@/config/offers";
+import { notIncluded } from "@/config/offers";
 import { NOISE, TORN } from "@/lib/torn";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -16,11 +16,11 @@ import { Logomark } from "@/components/brand/Logo";
 const h2 = "font-display text-h2 text-foreground";
 
 /** Opens an email with the option already in the subject line. */
-export const orderLink = (option: string) =>
+export const orderLink = (option: string, ask = "") =>
   `mailto:${siteConfig.email}?subject=${encodeURIComponent(
     `New Year offer: ${option}`
   )}&body=${encodeURIComponent(
-    `Hi Sika Digital,\n\nI'd like to order: ${option}\n\nBusiness name:\nBest number to call:\n`
+    `Hi Sika Digital,\n\nI'd like to order: ${option}\n${ask}\nBusiness name:\nBest number to call:\n`
   )}`;
 
 export function OfferHero({
@@ -31,7 +31,7 @@ export function OfferHero({
   price,
   art,
 }: {
-  name: string;
+  name?: string;
   line: string;
   highlight: string;
   intro: string;
@@ -46,8 +46,10 @@ export function OfferHero({
       />
       <Container className="relative z-10 grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
-          <p className="font-display text-h4 text-accent">{name}</p>
-          <p className="mt-2 text-body text-muted">
+          {name && (
+            <p className="mb-2 font-display text-h4 text-accent">{name}</p>
+          )}
+          <p className="text-body text-muted">
             New Year offer for Sika Digital clients
           </p>
           <h1
@@ -78,154 +80,131 @@ export function OfferHero({
   );
 }
 
-/** Setup and a plan together. Links across to the other page. */
-export function Bundle({ on }: { on: "setup" | "plans" }) {
-  const other =
-    on === "setup"
-      ? { href: routes.plans, label: "Compare GBP Plan Care and Growth" }
-      : { href: routes.setup, label: "See what's in the AI SEO Plan" };
+/** A line of work, ticked. */
+export function Tick() {
   return (
-    <section aria-label="Order both plans" className="bg-lime text-ink">
-      <Container className="grid gap-10 py-16 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-20 lg:py-24">
-        <p className="font-display text-[clamp(5rem,16vw,11rem)] leading-[0.8] tracking-[-0.06em] text-blue">
-          {money(prices.setupWithPlan)}
-        </p>
-        <div className="max-w-2xl">
-          <h2 className="font-display text-h3">
-            Order both and the AI SEO Plan is {money(prices.setupWithPlan)}, not{" "}
-            {money(prices.setup)}
-          </h2>
-          <p className="mt-5 text-lead">
-            Pay {money(prices.setupWithPlan)} + GST once for the AI SEO Plan
-            when you start GBP Plan Care or Growth by {dates.ends}. After that
-            it&apos;s {money(prices.setupAfter)}.
-          </p>
-          <Link
-            href={other.href}
-            className="mt-6 inline-flex min-h-11 items-center font-semibold text-blue underline underline-offset-4 focus-visible:outline-ink"
-          >
-            {other.label}
-          </Link>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="mt-[0.2em] size-6 shrink-0 text-accent"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3.5"
+    >
+      <path d="M4 12.5 10 18.5 20.5 6" />
+    </svg>
+  );
+}
+
+/** One offer linking the two pages: a heading, a line and one action. */
+export function AddOn({
+  title,
+  children,
+  action,
+}: {
+  title: string;
+  children: ReactNode;
+  action: ReactNode;
+}) {
+  return (
+    <section aria-label={title} className="bg-lime text-ink">
+      <Container className="grid gap-8 py-14 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-20 lg:py-20">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-h3 text-balance">{title}</h2>
+          <div className="mt-5 space-y-2 text-lead">{children}</div>
         </div>
+        <div className="flex flex-col items-start gap-3">{action}</div>
       </Container>
     </section>
+  );
+}
+
+export function AddOnLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex min-h-11 items-center text-lead font-semibold text-blue underline underline-offset-4 focus-visible:outline-ink"
+    >
+      {label}
+    </Link>
   );
 }
 
 export function Questions({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <section
-      aria-label="Before you order"
+      aria-label="Common questions"
       className="theme-light bg-background py-20 text-foreground lg:py-28"
     >
-      <Container className="grid gap-16 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
-        <div>
-          <h2 className={h2}>Before you order</h2>
-          <dl className="mt-10 border-t border-line">
-            {faqs.map((f) => (
-              <div key={f.q} className="border-b border-line py-7">
-                <dt className="font-display text-h4 leading-tight">{f.q}</dt>
-                <dd className="mt-3 max-w-2xl text-body text-muted">{f.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div className="self-start rounded-card bg-surface p-7 lg:p-9">
-          <h3 className="font-display text-h4 leading-tight">Not included</h3>
-          <ul className="mt-5 divide-y divide-line">
-            {notIncluded.map((n) => (
-              <li key={n} className="py-3 text-body text-muted">
-                {n}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-small text-muted">
-            Ask us and we&apos;ll quote these separately. Each order covers one
-            business at one location.
-          </p>
-        </div>
+      <Container>
+        <h2 className={h2}>Common questions</h2>
+        <dl className="mt-10 border-t border-line">
+          {faqs.map((f) => (
+            <div
+              key={f.q}
+              className="grid gap-3 border-b border-line py-7 lg:grid-cols-2 lg:gap-16 lg:py-9"
+            >
+              <dt className="font-display text-h4 leading-tight">{f.q}</dt>
+              <dd className="text-lead text-muted">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 max-w-4xl text-body text-muted">
+          {notIncluded} Questions? Email{" "}
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="font-semibold text-foreground underline underline-offset-4"
+          >
+            {siteConfig.email}
+          </a>
+          .
+        </p>
       </Container>
     </section>
   );
 }
 
-export type OrderOption = { name: string; price: string; note: string };
-
-const plus = (plan: number) => prices.setupWithPlan + plan * prices.minMonths;
-
-export const bundleOptions: OrderOption[] = [
-  {
-    name: "AI SEO Plan + GBP Plan Care",
-    price: `${money(prices.setupWithPlan)} once, then ${money(prices.care)} a month`,
-    note: `${money(plus(prices.care))} + GST in total over the first ${prices.minMonths} months.`,
-  },
-  {
-    name: "AI SEO Plan + GBP Plan Growth",
-    price: `${money(prices.setupWithPlan)} once, then ${money(prices.growth)} a month`,
-    note: `${money(plus(prices.growth))} + GST in total over the first ${prices.minMonths} months.`,
-  },
-];
-
-export function Order({ options }: { options: OrderOption[] }) {
+/** The last thing on the setup page: the price and one button. */
+export function OrderBand({
+  title,
+  children,
+  button,
+}: {
+  title: string;
+  children: ReactNode;
+  button: ReactNode;
+}) {
   return (
-    <>
-      <section
-        id="order"
-        aria-label="Order"
-        className="theme-blue grain relative overflow-hidden bg-background py-20 text-foreground lg:py-28"
+    <section
+      id="order"
+      aria-label="Order"
+      className="theme-blue grain relative overflow-hidden bg-background py-20 text-foreground lg:py-28"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 -right-[12%] hidden w-[34rem] opacity-[0.12] lg:block"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-24 -right-[12%] hidden w-[34rem] opacity-[0.12] lg:block"
-        >
-          <Logomark color="lime" decorative />
+        <Logomark color="lime" decorative />
+      </div>
+      <Container className="relative z-10">
+        <h2 className={h2}>{title}</h2>
+        <div className="mt-6 max-w-xl text-lead text-foreground/85">
+          {children}
         </div>
-        <Container className="relative z-10">
-          <h2 className={h2}>Choose your option</h2>
-          <p className="mt-6 max-w-xl text-lead text-muted">
-            The button opens an email to us with your choice filled in. The New
-            Year price for the AI SEO Plan ends {dates.ends}.
-          </p>
-          <ul className="mt-12 border-t border-line-strong">
-            {options.map((o) => (
-              <li
-                key={o.name}
-                className="grid gap-5 border-b border-line-strong py-7 lg:grid-cols-[1fr_1.3fr_auto] lg:items-center lg:gap-10"
-              >
-                <h3 className="font-display text-h4 leading-tight">{o.name}</h3>
-                <div>
-                  <p className="text-lead">{o.price}</p>
-                  <p className="text-small text-muted">{o.note}</p>
-                </div>
-                <Button
-                  href={orderLink(o.name)}
-                  aria-label={`Order ${o.name} by email`}
-                  className="w-full sm:w-auto sm:justify-self-start"
-                >
-                  Order by email
-                </Button>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-body text-muted">
-            Prefer to write your own? Email{" "}
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="text-accent underline underline-offset-4"
-            >
-              {siteConfig.email}
-            </a>
-            . All prices are in Australian dollars, plus GST.
-          </p>
-        </Container>
-      </section>
-      <footer className="border-t border-line bg-background py-8">
-        <Container className="text-small text-faint">
-          © {new Date().getFullYear()} {siteConfig.legalName || siteConfig.name}
-          . Melbourne, Australia.
-        </Container>
-      </footer>
-    </>
+        <div className="mt-8">{button}</div>
+      </Container>
+    </section>
+  );
+}
+
+export function OfferFooter() {
+  return (
+    <footer className="border-t border-line bg-background py-8">
+      <Container className="text-small text-faint">
+        © {new Date().getFullYear()} {siteConfig.legalName || siteConfig.name}.
+        Melbourne, Australia.
+      </Container>
+    </footer>
   );
 }
 
