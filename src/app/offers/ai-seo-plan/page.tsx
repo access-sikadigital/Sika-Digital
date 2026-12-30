@@ -20,10 +20,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AiVisibilityPage() {
+export default function AiSeoPlanPage() {
   return (
     <>
       <OfferHero
+        name={setup.name}
         line={setup.line}
         highlight={setup.highlight}
         intro={setup.intro}
@@ -38,14 +39,14 @@ export default function AiVisibilityPage() {
             </p>
             <p className="mt-2 text-body text-muted">
               Until {dates.ends}, then {money(prices.setupAfter)}.{" "}
-              {money(prices.setupWithPlan)} if you add a monthly plan.
+              {money(prices.setupWithPlan)} with the monthly GBP Plan.
             </p>
             <Button
               href={orderLink(setup.name)}
               size="lg"
               className="mt-7 w-full sm:w-auto"
             >
-              Order the setup
+              Order the AI SEO Plan
             </Button>
           </>
         }
@@ -101,7 +102,7 @@ export default function AiVisibilityPage() {
           {
             name: setup.name,
             price: `${money(prices.setup)} once`,
-            note: "Plus GST. No monthly plan needed.",
+            note: "Plus GST. One-off, no monthly fee.",
           },
           ...bundleOptions,
         ]}

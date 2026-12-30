@@ -24,12 +24,14 @@ export const orderLink = (option: string) =>
   )}`;
 
 export function OfferHero({
+  name,
   line,
   highlight,
   intro,
   price,
   art,
 }: {
+  name: string;
   line: string;
   highlight: string;
   intro: string;
@@ -44,7 +46,8 @@ export function OfferHero({
       />
       <Container className="relative z-10 grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
-          <p className="text-body text-muted">
+          <p className="font-display text-h4 text-accent">{name}</p>
+          <p className="mt-2 text-body text-muted">
             New Year offer for Sika Digital clients
           </p>
           <h1
@@ -79,23 +82,23 @@ export function OfferHero({
 export function Bundle({ on }: { on: "setup" | "plans" }) {
   const other =
     on === "setup"
-      ? { href: routes.plans, label: "Compare the two Google profile plans" }
-      : { href: routes.setup, label: "See what's in the AI Visibility Setup" };
+      ? { href: routes.plans, label: "Compare GBP Plan Care and Growth" }
+      : { href: routes.setup, label: "See what's in the AI SEO Plan" };
   return (
-    <section aria-label="Setup and plan together" className="bg-lime text-ink">
+    <section aria-label="Order both plans" className="bg-lime text-ink">
       <Container className="grid gap-10 py-16 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-20 lg:py-24">
         <p className="font-display text-[clamp(5rem,16vw,11rem)] leading-[0.8] tracking-[-0.06em] text-blue">
           {money(prices.setupWithPlan)}
         </p>
         <div className="max-w-2xl">
           <h2 className="font-display text-h3">
-            Order both and the setup is {money(prices.setupWithPlan)}, not{" "}
+            Order both and the AI SEO Plan is {money(prices.setupWithPlan)}, not{" "}
             {money(prices.setup)}
           </h2>
           <p className="mt-5 text-lead">
-            Pay {money(prices.setupWithPlan)} + GST once for the AI Visibility
-            Setup when you start either Google profile plan by {dates.ends}.
-            After that the setup is {money(prices.setupAfter)}.
+            Pay {money(prices.setupWithPlan)} + GST once for the AI SEO Plan
+            when you start GBP Plan Care or Growth by {dates.ends}. After that
+            it&apos;s {money(prices.setupAfter)}.
           </p>
           <Link
             href={other.href}
@@ -152,12 +155,12 @@ const plus = (plan: number) => prices.setupWithPlan + plan * prices.minMonths;
 
 export const bundleOptions: OrderOption[] = [
   {
-    name: "Setup + Profile Care",
+    name: "AI SEO Plan + GBP Plan Care",
     price: `${money(prices.setupWithPlan)} once, then ${money(prices.care)} a month`,
     note: `${money(plus(prices.care))} + GST in total over the first ${prices.minMonths} months.`,
   },
   {
-    name: "Setup + Profile Growth",
+    name: "AI SEO Plan + GBP Plan Growth",
     price: `${money(prices.setupWithPlan)} once, then ${money(prices.growth)} a month`,
     note: `${money(plus(prices.growth))} + GST in total over the first ${prices.minMonths} months.`,
   },
@@ -181,7 +184,7 @@ export function Order({ options }: { options: OrderOption[] }) {
           <h2 className={h2}>Choose your option</h2>
           <p className="mt-6 max-w-xl text-lead text-muted">
             The button opens an email to us with your choice filled in. The New
-            Year setup prices end {dates.ends}.
+            Year price for the AI SEO Plan ends {dates.ends}.
           </p>
           <ul className="mt-12 border-t border-line-strong">
             {options.map((o) => (

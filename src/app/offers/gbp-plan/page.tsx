@@ -34,10 +34,11 @@ const columns = [
   },
 ];
 
-export default function GoogleProfilePlansPage() {
+export default function GbpPlanPage() {
   return (
     <>
       <OfferHero
+        name={plans.name}
         line={plans.line}
         highlight={plans.highlight}
         intro={plans.intro}
@@ -59,7 +60,7 @@ export default function GoogleProfilePlansPage() {
               fee.
             </p>
             <Button
-              href="/offers/google-profile-plans/#plans"
+              href="/offers/gbp-plan/#plans"
               size="lg"
               className="mt-7 w-full sm:w-auto"
             >
@@ -71,11 +72,11 @@ export default function GoogleProfilePlansPage() {
 
       <section
         id="plans"
-        aria-label="The two plans"
+        aria-label="Care and Growth"
         className="border-t border-line py-20 lg:py-28"
       >
         <Container>
-          <h2 className={offerH2}>Two plans, set work each month</h2>
+          <h2 className={offerH2}>Care or Growth, set work each month</h2>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {columns.map((p) => (
               <article

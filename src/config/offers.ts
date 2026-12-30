@@ -12,7 +12,7 @@
  */
 
 export const prices = {
-  /** Setup on its own, until the offer ends. */
+  /** AI SEO Plan (one-off setup) on its own, until the offer ends. */
   setup: 499,
   /** Setup when ordered with a monthly plan, until the offer ends. */
   setupWithPlan: 299,
@@ -33,12 +33,12 @@ export const dates = {
 export const money = (n: number) => `$${n.toLocaleString("en-AU")}`;
 
 export const routes = {
-  setup: "/offers/ai-visibility/",
-  plans: "/offers/google-profile-plans/",
+  setup: "/offers/ai-seo-plan/",
+  plans: "/offers/gbp-plan/",
 };
 
 export const setup = {
-  name: "AI Visibility Setup",
+  name: "AI SEO Plan",
   line: "Easier to find",
   highlight: "in AI search.",
   intro:
@@ -79,7 +79,7 @@ export const setup = {
       copy: "Your Google profile and website, plus 10 or more photos of real jobs.",
     },
     {
-      title: "We do the setup",
+      title: "We do the work",
       copy: "About 10 business days once we have access. Google, Apple and Microsoft then run their own checks.",
     },
     {
@@ -90,17 +90,17 @@ export const setup = {
 };
 
 export const plans = {
-  name: "Google Business Profile plans",
+  name: "GBP Plan",
   line: "Your Google profile,",
   highlight: "looked after.",
   intro:
-    "Posts, photos, review replies and correct details, done for you every month. Pick the plan that suits how busy your profile is.",
+    "The GBP Plan looks after your Google Business Profile, the listing people see on Google Search and Maps. We do the posts, photos and review replies every month. Pick Care or Growth.",
   care: {
-    name: "Profile Care",
+    name: "GBP Plan Care",
     copy: "Keeps your profile correct and active.",
   },
   growth: {
-    name: "Profile Growth",
+    name: "GBP Plan Growth",
     copy: "More posts, photos and replies, and a monthly check on where you show up locally.",
   },
   /** [what, Care, Growth]. `false` shows as "Not included". */
@@ -139,12 +139,12 @@ export const setupFaqs = [
     a: "We can't promise that, and neither can anyone else. We fix the information these tools can find about you. They choose what to show.",
   },
   {
-    q: "Do I need a monthly plan as well?",
-    a: "No. You can order the setup on its own. A plan keeps your Google profile active and correct afterwards.",
+    q: "Do I need the GBP Plan as well?",
+    a: "No. The AI SEO Plan is one-off work you can order on its own. The GBP Plan keeps your Google profile active and correct afterwards.",
   },
   {
     q: "What if I'm planning a new website?",
-    a: `What you pay for the setup comes off a website build signed by ${dates.websiteCredit}.`,
+    a: `What you pay for the AI SEO Plan comes off a website build signed by ${dates.websiteCredit}.`,
   },
 ];
 
