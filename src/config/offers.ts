@@ -53,7 +53,7 @@ export const setup = {
     },
     {
       title: "We help you claim your ChatGPT business profile",
-      copy: "If OpenAI accepts your business. Allow 15 minutes. Photo ID may be needed.",
+      copy: "If OpenAI accepts your business.",
     },
     {
       title: "We update one page of your website",
