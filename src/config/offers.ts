@@ -31,6 +31,12 @@ export const dates = {
   websiteCredit: "31 March 2027",
 };
 
+/** The New Year theme on both pages. Remove the offer's pages after it ends. */
+export const newYear = {
+  year: "2027",
+  tag: "2027 New Year offer",
+};
+
 export const money = (n: number) => `$${n.toLocaleString("en-AU")}`;
 
 export const routes = {
@@ -40,6 +46,7 @@ export const routes = {
 
 export const setup = {
   name: "AI SEO Plan",
+  theme: "Be ready for 2027.",
   line: "See what AI says",
   highlight: "about your business.",
   intro:
@@ -97,6 +104,7 @@ export type Plan = {
 export const plans = {
   /** Page title. The team calls it the GBP Plan; clients may not know "GBP". */
   name: "Google Business Profile plans",
+  theme: `Be ready for 2027. Add our AI SEO Plan for ${money(prices.setupWithPlan)}.`,
   line: "We look after your",
   highlight: "Google Business Profile.",
   intro:

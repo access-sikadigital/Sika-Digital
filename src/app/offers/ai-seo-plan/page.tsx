@@ -37,6 +37,7 @@ export default function AiSeoPlanPage() {
     <>
       <OfferHero
         name={setup.name}
+        theme={setup.theme}
         line={setup.line}
         highlight={setup.highlight}
         intro={setup.intro}
@@ -96,7 +97,7 @@ export default function AiSeoPlanPage() {
       </AddOn>
       <Questions faqs={setupFaqs} />
       <OrderBand
-        title="Order the AI SEO Plan"
+        title="Be ready for 2027"
         button={
           <Button
             href={orderLink(setup.name)}
@@ -108,7 +109,7 @@ export default function AiSeoPlanPage() {
         }
       >
         <p>
-          {money(prices.setup)} + GST, once. {until}
+          The {setup.name} is {money(prices.setup)} + GST, once. {until}
         </p>
       </OrderBand>
       <OfferFooter />

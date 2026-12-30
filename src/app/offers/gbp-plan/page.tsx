@@ -83,6 +83,7 @@ export default function GbpPlanPage() {
   return (
     <>
       <OfferHero
+        theme={plans.theme}
         line={plans.line}
         highlight={plans.highlight}
         intro={plans.intro}

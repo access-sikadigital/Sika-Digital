@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
-import { notIncluded, type Benefit } from "@/config/offers";
+import { newYear, notIncluded, type Benefit } from "@/config/offers";
 import { NOISE, TORN } from "@/lib/torn";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -18,13 +18,57 @@ const h2 = "font-display text-h2 text-foreground";
 /** Opens an email with the option already in the subject line. */
 export const orderLink = (option: string, ask = "") =>
   `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-    `New Year offer: ${option}`
+    `${newYear.tag}: ${option}`
   )}&body=${encodeURIComponent(
     `Hi Sika Digital,\n\nI'd like to order: ${option}\n${ask}\nBusiness name:\nBest number to call:\n`
   )}`;
 
+/** Fireworks made from the Sika mark. [position and size, colour, delay] */
+const bursts: [string, string, string][] = [
+  ["-top-10 -right-2 w-20 lg:-top-14 lg:-right-8 lg:w-28", "text-lime", "0s"],
+  ["-top-16 left-[42%] w-9 lg:-top-24 lg:w-12", "text-lime", "0.7s"],
+  ["top-[4%] -left-3 w-8 lg:-left-9 lg:w-11", "text-lime", "1.3s"],
+];
+
+/** "2027" standing behind the drawing, with the bursts around it. */
+function NewYearArt({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative mt-14 lg:mt-10">
+      <p
+        aria-hidden
+        className="relative z-10 text-center font-display text-[clamp(7rem,33vw,11rem)] leading-[0.72] tracking-[-0.06em] text-white lg:text-[clamp(9rem,16.5vw,15rem)]"
+      >
+        {newYear.year}
+      </p>
+      {bursts.map(([place, colour, delay]) => (
+        <span
+          key={place}
+          aria-hidden
+          className={`absolute animate-pulse ${place} ${colour}`}
+          style={{ animationDelay: delay }}
+        >
+          <Logomark color="currentColor" decorative />
+        </span>
+      ))}
+      <div className="relative z-20 -mt-3 lg:-mt-5">{children}</div>
+    </div>
+  );
+}
+
+/** The offer's label, used in the hero and on the add-on strip. */
+export function NewYearTag({ className = "" }: { className?: string }) {
+  return (
+    <p
+      className={`inline-block rounded-sm px-3 py-1.5 font-display text-h4 leading-none ${className}`}
+    >
+      {newYear.tag}
+    </p>
+  );
+}
+
 export function OfferHero({
   name,
+  theme,
   line,
   highlight,
   intro,
@@ -32,6 +76,7 @@ export function OfferHero({
   art,
 }: {
   name?: string;
+  theme: string;
   line: string;
   highlight: string;
   intro: string;
@@ -46,11 +91,9 @@ export function OfferHero({
       />
       <Container className="relative z-10 grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
-          {name && (
-            <p className="mb-2 font-display text-h4 text-accent">{name}</p>
-          )}
-          <p className="text-body text-muted">
-            New Year offer for Sika Digital clients
+          <NewYearTag className="bg-blue text-white" />
+          <p className="mt-4 text-lead font-semibold text-accent">
+            {name ? `${name}. ${theme}` : theme}
           </p>
           <h1
             className="mt-6 font-sans text-[clamp(2.3rem,10vw,4rem)] leading-[0.94] font-black tracking-[-0.045em] text-foreground [word-spacing:0.08em] lg:text-[clamp(3.25rem,5.1vw,5.25rem)]"
@@ -74,7 +117,9 @@ export function OfferHero({
           <p className="mt-8 max-w-xl text-lead text-foreground/85">{intro}</p>
           <div className="mt-8">{price}</div>
         </div>
-        <Reveal className="mx-auto w-full max-w-lg lg:max-w-none">{art}</Reveal>
+        <Reveal className="mx-auto w-full max-w-lg lg:max-w-none">
+          <NewYearArt>{art}</NewYearArt>
+        </Reveal>
       </Container>
     </section>
   );
@@ -132,6 +177,7 @@ export function AddOn({
     <section aria-label={title} className="bg-lime text-ink">
       <Container className="grid gap-8 py-14 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-20 lg:py-20">
         <div className="max-w-3xl">
+          <NewYearTag className="mb-5 bg-blue text-white" />
           <h2 className="font-display text-h3 text-balance">{title}</h2>
           <div className="mt-5 space-y-2 text-lead">{children}</div>
         </div>
