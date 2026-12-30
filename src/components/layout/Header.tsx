@@ -13,7 +13,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useMagnetic } from "@/lib/useMagnetic";
 import { cn } from "@/lib/utils";
-import { useIsLanding } from "@/lib/landing-route";
+import { useIsLanding, useIsOffer } from "@/lib/landing-route";
 
 /* How long the cursor must rest on the trigger before the mega-menu opens.
    Short enough to feel instant, long enough that a cursor crossing the nav on
@@ -152,6 +152,8 @@ export function Header() {
      link out of the page is a visitor leaving the page built for their ad.
      The CTA stays; on that page it scrolls to the form (LandingBehaviour). */
   const isLanding = useIsLanding();
+  /* Offer pages: the button jumps to that page's order section. */
+  const isOffer = useIsOffer();
 
   return (
     <>
@@ -274,8 +276,16 @@ export function Header() {
             {/* Magnetic wrapper. The element that moves is the div, so the
                 button keeps its own hover and focus styles untouched. */}
             <div ref={ctaRef} className="hidden sm:block">
-              <Button href={siteConfig.offer.primary.href} variant="accent" arrow>
-                {isLanding ? landingCta : siteConfig.offer.primary.label}
+              <Button
+                href={isOffer ? `${pathname}#order` : siteConfig.offer.primary.href}
+                variant="accent"
+                arrow
+              >
+                {isOffer
+                  ? "Order now"
+                  : isLanding
+                    ? landingCta
+                    : siteConfig.offer.primary.label}
               </Button>
             </div>
 

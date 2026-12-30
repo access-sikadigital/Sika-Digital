@@ -93,7 +93,7 @@ const nextConfig: NextConfig = {
          Assets, the API, the landing routes and SEO files are excluded. */
       {
         source:
-          "/:path((?!_next|media|api|lp|home-landing|landing-sitemap\\.xml|icon\\.svg|favicon\\.ico|robots\\.txt|sitemap\\.xml).+)",
+          "/:path((?!_next|media|api|lp|offers|home-landing|landing-sitemap\\.xml|icon\\.svg|favicon\\.ico|robots\\.txt|sitemap\\.xml).+)",
         has: [{ type: "host", value: LIVE_LANDING_HOST }],
         destination: "/",
         permanent: false,
